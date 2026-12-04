@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wyszukiwarka procedur ICD-9</title>
+  <meta name="description" content="Wyszukiwarka polskich kodów ICD-9 procedur medycznych.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%232563eb'/><path d='M12 6v12M6 12h12' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Wyszukiwarka procedur ICD-9</h1>
+        <p>Znajdź kod procedury medycznej po nazwie</p>
+      </div>
+    </header>
+
+    <div class="search" id="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input
+        id="q"
+        type="search"
+        placeholder="Wpisz nazwę procedury, np. operacja stawu biodrowego"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Szukaj procedury"
+        autofocus
+      >
+      <kbd class="key-hint" aria-hidden="true">Esc</kbd>
+    </div>
+
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/uFuzzy.iife.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
