@@ -374,8 +374,45 @@ mark {
     border-radius: 13px;
   }
 
+.toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.12s ease;
+}
+
+.toggle:hover,
+.toggle:focus-within {
+  color: var(--accent);
+}
+
+.toggle input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.toggle input:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--ring);
+}
+
   .key-hint {
     display: none;
+  }
+
+  .toggle {
+    gap: 5px;
+    font-size: 0.74rem;
   }
 
   .result {

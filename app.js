@@ -2,10 +2,29 @@
   "use strict";
 
   var MAX_RESULTS = 200;
+  var OUT_OF_ORDER_TERMS_LIMIT = 4;
+  var STORAGE_KEY = "icd9.outOfOrder";
   var input = document.getElementById("q");
   var results = document.getElementById("results");
   var toast = document.getElementById("toast");
+  var outOfOrderToggle = document.getElementById("out-of-order");
   var toastTimer = null;
+
+  function loadOutOfOrder() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function saveOutOfOrder(value) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, value ? "1" : "0");
+    } catch (error) {
+      // Storage may be unavailable (private mode, file://); ignore.
+    }
+  }
 
   function fold(value) {
     return value
@@ -199,6 +218,8 @@
 
   var uf = new window.uFuzzy({ intraMode: 0 });
   var debounceTimer = null;
+  var outOfOrder = loadOutOfOrder();
+  outOfOrderToggle.checked = outOfOrder;
 
   function runSearch(rawQuery) {
     var query = rawQuery.trim();
@@ -208,7 +229,12 @@
     }
 
     var needle = fold(query);
-    var result = uf.search(folded, needle, 0, 5000);
+    var result = uf.search(
+      folded,
+      needle,
+      outOfOrder ? OUT_OF_ORDER_TERMS_LIMIT : 0,
+      5000
+    );
     var idxs = result[0];
     var info = result[1];
     var order = result[2];
@@ -252,6 +278,12 @@
       renderIdle();
       input.focus();
     }
+  });
+
+  outOfOrderToggle.addEventListener("change", function () {
+    outOfOrder = outOfOrderToggle.checked;
+    saveOutOfOrder(outOfOrder);
+    runSearch(input.value);
   });
 
   var initialQuery = new URLSearchParams(window.location.search).get("q");
