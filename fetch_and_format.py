@@ -123,11 +123,12 @@ def write_atomic(path, text):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Download the NFZ ICD9 dictionary, flatten it to TSV, and emit a browser data file."
+        description="Download the NFZ ICD9 dictionary, flatten it to TSV, and emit a browser data file.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--url", default=DEFAULT_URL, help="dictionary URL")
-    parser.add_argument("--output", default="icd9.txt", help="TSV output file (default: icd9.txt)")
-    parser.add_argument("--js-output", default="data.js", help="JS data file (default: data.js)")
+    parser.add_argument("--output", default="icd9.txt", help="TSV output file")
+    parser.add_argument("--js-output", default="data.js", help="JS data file")
     parser.add_argument(
         "--js-all",
         action="store_true",
