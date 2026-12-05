@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 DEFAULT_URL = (
     "https://slowniki.nfz.gov.pl/WersjeSlownikow/PobierzXml"
-    "?nrGen=94&kodSlownika=ICD9&idWersji=7447"
+    "?nrGen=94&kodSlownika=ICD9&"
 )
 MAX_BYTES = 50 * 1024 * 1024
 
