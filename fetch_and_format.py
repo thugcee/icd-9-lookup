@@ -127,7 +127,11 @@ def main():
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--url", default=DEFAULT_URL, help="dictionary URL")
-    parser.add_argument("--output", default="icd9.txt", help="TSV output file")
+    parser.add_argument(
+        "--output",
+        default=None,
+        help="TSV output file (disabled unless provided)",
+    )
     parser.add_argument("--js-output", default="data.js", help="JS data file")
     parser.add_argument(
         "--js-all",
@@ -149,7 +153,8 @@ def main():
 
     procedures = entries if args.js_all else select_procedures(entries)
 
-    write_atomic(args.output, "\n".join(f"{code}\t{name}" for code, name in entries) + "\n")
+    if args.output:
+        write_atomic(args.output, "\n".join(f"{code}\t{name}" for code, name in entries) + "\n")
     write_atomic(args.js_output, serialize_js(meta, procedures))
 
     print(
@@ -157,7 +162,10 @@ def main():
         f"symbol={meta.get('symbol')} edycja={meta.get('edycja')} "
         f"czas_pub={meta.get('czas_pub')}"
     )
-    print(f"wrote {len(entries)} active entries to {args.output} (skipped {skipped})")
+    if args.output:
+        print(f"wrote {len(entries)} active entries to {args.output} (skipped {skipped})")
+    else:
+        print(f"skipped TSV output for {len(entries)} active entries (skipped {skipped})")
     print(f"wrote {len(procedures)} procedures to {args.js_output}")
     return 0
 
